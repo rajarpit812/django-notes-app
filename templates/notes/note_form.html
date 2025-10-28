@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="max-w-2xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6">{{ action }} Note</h2>
+    
+    <form method="post" class="space-y-6">
+      {% csrf_token %}
+      
+      <div>
+        <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium mb-1">Title</label>
+        {{ form.title }}
+      </div>
+      
+      <div>
+        <label for="{{ form.content.id_for_label }}" class="block text-sm font-medium mb-1">Content (Markdown supported)</label>
+        {{ form.content }}
+      </div>
+      
+      <div>
+        <label for="{{ form.tags.id_for_label }}" class="block text-sm font-medium mb-1">Tags (comma-separated)</label>
+        {{ form.tags }}
+        <p class="text-xs text-gray-500 mt-1">e.g., python, project, ideas</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Note</button>
+        <a href="{% url 'note_list' %}" class="text-gray-600 dark:text-gray-300 hover:underline">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <style>
+    /* Simple styles for our form fields */
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db; /* gray-300 */
+      background-color: #ffffff; /* white */
+    }
+    
+    .dark input[type="text"], .dark textarea {
+      border-color: #4b5563; /* gray-600 */
+      background-color: #374151; /* gray-700 */
+      color: #f3f4f6; /* gray-100 */
+    }
+    
+    textarea {
+      min-height: 200px;
+    }
+  </style>
+{% endblock %}

@@ -1,0 +1,25 @@
+<h1>Recycle Bin</h1>
+<a href="{% url 'note_list' %}">← Back to Notes</a>
+
+<hr>
+
+<div class="note-list">
+  {% for note in notes %}
+    <div style="border: 1px solid gray; padding: 10px; margin: 10px;">
+      <h4>{{ note.title }}</h4>
+      <p>{{ note.content|truncatewords:10 }}</p>
+
+      <form action="{% url 'note_restore' pk=note.pk %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Restore</button>
+      </form>
+
+      <form action="{% url 'note_delete_permanent' pk=note.pk %}" method="post" style="display:inline; margin-left: 10px;">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Delete Forever</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>Your recycle bin is empty.</p>
+  {% endfor %}
+</div>
