@@ -60,13 +60,16 @@ def note_update(request, pk):
     return render(request, 'notes/note_form.html', {'form': form, 'action': 'Edit'})
 
 # --- Delete (Soft) ---
+
 @login_required
 def note_delete(request, pk):
     note = get_object_or_404(Note, pk=pk, user=request.user)
-
-    # This is the "Recycle Bin" logic!
-    note.is_deleted = True 
-    note.save()
+    
+    # Check if the request is POST, just to be safe
+    if request.method == 'POST':
+        note.is_deleted = True 
+        note.save()
+    return redirect('note_list')
 @login_required
 def toggle_pin(request, pk):
     note = get_object_or_404(Note, pk=pk, user=request.user)

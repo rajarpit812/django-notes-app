@@ -1,25 +1,30 @@
-<h1>Recycle Bin</h1>
-<a href="{% url 'note_list' %}">← Back to Notes</a>
+{% extends 'base.html' %}
 
-<hr>
+{% block content %}
+  <h1 class="text-3xl font-bold mb-6">Recycle Bin</h1>
 
-<div class="note-list">
-  {% for note in notes %}
-    <div style="border: 1px solid gray; padding: 10px; margin: 10px;">
-      <h4>{{ note.title }}</h4>
-      <p>{{ note.content|truncatewords:10 }}</p>
-
-      <form action="{% url 'note_restore' pk=note.pk %}" method="post" style="display:inline;">
-        {% csrf_token %}
-        <button type="submit">Restore</button>
-      </form>
-
-      <form action="{% url 'note_delete_permanent' pk=note.pk %}" method="post" style="display:inline; margin-left: 10px;">
-        {% csrf_token %}
-        <button type="submit" style="color: red;">Delete Forever</button>
-      </form>
-    </div>
-  {% empty %}
-    <p>Your recycle bin is empty.</p>
-  {% endfor %}
-</div>
+  <div class="note-list">
+    {% for note in notes %}
+      <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-md mb-4">
+        <div>
+          <h4 class="text-lg font-semibold">{{ note.title }}</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-400">{{ note.content|truncatewords:10 }}</p>
+        </div>
+        
+        <div class="flex space-x-4">
+          <form action="{% url 'note_restore' pk=note.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="text-blue-500 hover:underline">Restore</button>
+          </form>
+          
+          <form action="{% url 'note_delete_permanent' pk=note.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="text-red-500 hover:underline">Delete Forever</button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-gray-500">Your recycle bin is empty.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
